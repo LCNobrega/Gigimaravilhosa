@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giovanna - Te Amo</title>
+    <link rel="shortcut icon" href="https://png.pngtree.com/png-clipart/20221010/original/pngtree-heart-icon-png-image_8669357.png" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+
+        body{
+            background-color: #1A0F12;
+        }
+
+        .panel{
+            position: relative;
+            width: 600px;
+            height: 750px;
+            background-color: #7A1E2C;
+            margin: auto;
+            border-radius: 15px;
+            text-align: center;
+            padding-top: 115px;
+            margin-top: 40px;
+            font-family: "Comic Relief", system-ui;
+        }
+
+        #s{
+            height: 40px;
+            width: 60px;
+            background-color: #D4AF7F;
+            border-radius: 5px;
+            border: 2px solid #D4AF7F;
+            color: black;
+            margin-left: -50px;
+            margin-top: 30px;
+        }
+
+        #n{
+            position: absolute;
+            height: 40px;
+            width: 60px;
+            background-color: #D4AF7F;
+            margin-left: 20px;
+            border-radius: 5px;
+            border: 2px solid #D4AF7F;
+            color: black;
+            margin-top: 30px;
+        }
+
+        .Motivos h3{
+            color: #e9c4c4;
+            margin-top: 40px;
+        }
+
+        .Motivos ol{
+            color: #F5EDED;
+            list-style-position: inside;
+        }
+    </style>
+</head>
+
+<body>
+<div class="panel">
+    <h1 style="color: #F5EDED;">- Uma proposta irrecusável...</h1>
+    <img src="makesweet-znlb1t.gif" alt="">
+    
+    <h3 style="margin-bottom: 0px; color: #e9c4c4;">
+        Aceita beijar a minha boca?
+    </h3>
+
+    <a href="https://youtu.be/n1Hzf_is8tI?si=-jHXwbhz5VeMHRfH" target="_blank">
+        <button id="s">SIM!</button>
+    </a>
+
+    <button onmouseover="fuga()" id="n">NÃO!</button>
+
+    <section>
+        <div class="Motivos">
+            <h3>Motivos para me beijar na boca:</h3>
+            <ol>
+                <li>Eu sou bonito.</li>
+                <li>Sou gostoso.</li>
+                <li>Jogo bola e...</li>
+                <li>DANÇO!</li>
+            </ol>
+        </div>
+    </section>
+</div>
+
+<script>
+function colide(a, b) {
+    return !(
+        a.right < b.left ||
+        a.left > b.right ||
+        a.bottom < b.top ||
+        a.top > b.bottom
+    );
+}
+
+function fuga(){
+    const botao = document.getElementById("n");
+    const panel = document.querySelector(".panel");
+
+    const panelRect = panel.getBoundingClientRect();
+
+    const elementos = panel.querySelectorAll("*");
+
+    const maxX = panel.clientWidth - botao.offsetWidth;
+    const maxY = panel.clientHeight - botao.offsetHeight;
+
+    let tentativa = 0;
+    let valido = false;
+    let x, y;
+
+    while (!valido && tentativa < 100) {
+        x = Math.floor(Math.random() * maxX);
+        y = Math.floor(Math.random() * maxY);
+
+        botao.style.left = x + "px";
+        botao.style.top = y + "px";
+
+        const botaoRect = botao.getBoundingClientRect();
+
+        valido = true;
+
+        elementos.forEach(el => {
+            if (el === botao) return;
+
+            const rect = el.getBoundingClientRect();
+
+            if (colide(botaoRect, rect)) {
+                valido = false;
+            }
+        });
+
+        tentativa++;
+    }
+
+    // fallback (caso não encontre espaço)
+    if (!valido) {
+        botao.style.left = maxX + "px";
+        botao.style.top = maxY + "px";
+    }
+}
+</script>
+
+</body>
+</html>
